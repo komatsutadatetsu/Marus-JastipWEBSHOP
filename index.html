@@ -1,0 +1,336 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Jastip Catalog</title>
+<style>
+:root{--bg:#fff;--ink:#1a1a1a;--mute:#6b6b6b;--line:#e8e8e8;--accent:#e4572e;--tile:#f5f5f5;box-sizing:border-box;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;background:var(--bg);z-index:5;padding:calc(12px + env(safe-area-inset-top,0px)) max(14px,calc((100% - 1200px)/2 + 14px)) 8px;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+h1{font-size:18px;margin:0 0 8px;cursor:pointer}
+#q{width:100%;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+#q:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:6px 14px 40px;max-width:1200px;margin:0 auto}
+section{margin-top:22px}
+.back{font:inherit;font-size:15px;font-weight:600;background:none;border:0;color:var(--accent);padding:14px 0 0;cursor:pointer}
+h2{font-size:19px;margin:0 0 10px}
+.subs{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.row .card{flex:0 0 140px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr);gap:16px}.row .card{flex-basis:180px}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(6,1fr)}}
+.card{display:flex;flex-direction:column;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card:hover .pic{border-color:#bbb}.chip:hover,.tile:hover{filter:brightness(.96)}
+.card:focus-visible,.tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.pic{aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;position:relative}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.name{font-size:14px;margin:8px 0 3px;line-height:1.3;height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-size:15px;font-weight:700}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(6,1fr)}}
+.tile{font:inherit;background:var(--tile);border:0;border-radius:12px;padding:16px 6px;text-align:center;cursor:pointer;color:var(--ink)}
+.tile span{display:block;font-size:34px;margin-bottom:6px}
+.tile b{font-size:14px;font-weight:600}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#sheet.on{display:flex}
+.panel{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.carwrap{position:relative}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;height:min(70vw,340px);display:flex;align-items:center;justify-content:center;font-size:90px}
+.slide img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.arr{display:none;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.3);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.arr.l{left:8px}.arr.r{right:8px}
+@media(hover:hover){.arr{display:block}}
+@media(min-width:700px){
+#sheet{align-items:center}
+.panel{max-width:900px;border-radius:18px;padding:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.slide{height:440px}
+.panel h3{margin-top:4px}
+}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px}
+.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ccc}
+.dots i.on{background:var(--accent)}
+.panel h3{margin:12px 0 4px;font-size:20px}
+.panel .price{font-size:22px;color:var(--accent)}
+.tags{color:var(--mute);font-size:13px;margin-top:4px}
+.panel p{color:var(--mute);margin:8px 0 14px;line-height:1.5}
+.btn{display:block;text-align:center;padding:13px;border-radius:10px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;width:100%;cursor:pointer}
+.wa{background:#25a244;color:#fff;margin-bottom:8px}
+.close{background:var(--tile);color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="shop"></h1>
+  <input id="q" type="search" placeholder="Cari produk..." aria-label="Cari produk" autocomplete="off">
+  <div class="chips" id="top"></div>
+</header>
+<main id="main"></main>
+<div id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script>window.EXTRA_PHOTOS = {"gunyu-clear": "a/f-gunyu-clear.webp", "gunyu-matte": "a/f-gunyu-matte.webp", "toy-burger-set": "a/f-toy-burger-set.webp", "toy-dessert-set": "a/f-toy-dessert-set.webp", "toy-dollhouse-kitchen": "a/f-toy-dollhouse-kitchen.webp", "toy-mini-bedroom": "a/f-toy-mini-bedroom.webp", "toy-mini-kitchen": "a/f-toy-mini-kitchen.webp", "toy-mini-flowerstore": "a/f-toy-mini-flowerstore.webp", "toy-cooking-pink": "a/f-toy-cooking-pink.webp"};
+</script>
+<script>
+/* ================= EDIT HERE ================= */
+const SHOP_NAME = "Maru's Jastip Store";
+const WHATSAPP = ""; // contoh: "628123456789" (tanpa + atau spasi). Kosongkan untuk sembunyikan tombol.
+
+// ---- KURS (yen rate) ----
+// The prices in the list below were made with OLD_RATE. The site shows them recalculated to RATE.
+// When the yen moves, change ONLY the RATE number. Prices are rounded to the nearest Rp 1.000.
+const OLD_RATE = 108;
+const RATE = 118;
+
+// Ikon untuk kategori (opsional). Kategori tanpa ikon pakai 🛍️
+const ICONS = { makeup:"💄", food:"🍜", noodle:"🍜", accessories:"🎀", home:"🏠", beauty:"✨", toys:"🧸", chocolate:"🍫", skincare:"🧴", snack:"🍬", beauty:"💄" };
+
+// Satu produk = satu baris:
+// Nama | Harga | #kategori #subkategori #rekomendasi | foto1.jpg, foto2.jpg | Deskripsi
+// - Hashtag pertama = kategori utama (otomatis masuk bagian itu)
+// - Hashtag berikutnya = sub-kategori (contoh: #food #chinese)
+// - #rekomendasi = tampil di bagian atas "Rekomendasi"
+// - Foto: nama file (yang kamu upload) atau link. Pisahkan dengan koma. Boleh dikosongkan.
+const DATA = `
+Mint Chocolate Ice Cream KitKat | 45000 | #chocolate #kitkat | kk-mint | Nestle KitKat Japan, chocolate mint ice cream flavor (Baskin-Robbins collab, limited edition).
+Strawberry KitKat | 40000 | #chocolate #kitkat | kk-strawberry | Nestle KitKat Japan, strawberry flavor, 10 pcs.
+Banana KitKat | 45000 | #chocolate #kitkat | kk-banana | Nestle KitKat Japan, banana flavor, 9 pcs.
+Matcha KitKat | 40000 | #chocolate #kitkat | kk-matcha | Nestle KitKat Japan, rich matcha flavor, 9 pcs.
+Strawberry Chocolat KitKat | 45000 | #chocolate #kitkat | kk-strawberry-choc | Nestle KitKat Japan, strawberry chocolate flavor, 9 pcs.
+Malatang Noodle Spicy | 30000 | #noodle #malatang | noodle-malatang | Malatang vermicelli noodle soup cup from Japan, spicy. Made with non-fried sweet potato noodles.
+Sylvanian Dreamy Moon Set | 550000 | #toys #sylvanian | sylv-moon | Sylvanian Families by Epoch, moonlight parade set from Japan. Ages 3+.
+Mini Baby Pup Sylvanian | 120000 | #toys #sylvanian | sylv-pup | Sylvanian Families baby pup in a cradle house, from Japan. Ages 3+.
+Sylvanian Sea Set | 480000 | #toys #sylvanian | sylv-sea | Sylvanian Families amusement ride set with a boat and a dolphin, from Japan. Ages 3+.
+KitKat Cheesecake Spiderman | 55000 | #chocolate #kitkat | kk-spiderman | Nestle KitKat Japan, NY cheesecake flavor, Spider-Man edition, 9 pcs.
+Cinnamoroll Hair Clip | 55000 | #accessories #hairclip | clip-cinnamoroll | Sanrio Cinnamoroll snap hair clips, set of 2.
+Hello Kitty Hair Clip | 55000 | #accessories #hairclip | clip-hellokitty | Sanrio Hello Kitty snap hair clips, set of 2.
+KitKat Sakura Sake 14 pcs | 220000 | #chocolate #kitkat | kk-sakura-sake | Nestle KitKat Japan, sakura Japanese sake flavor, 14 pcs. Contains a small amount of alcohol (box says 0.09%); not for children or anyone sensitive to alcohol.
+La Squish Chocolate Pudding | 270000 | #toys #squishy | lasquish-choc | ZURU La Squish scented squishy toy, chocolate pudding. Ages 6+.
+Sylvanian Whipple Kit Choco Mint | 250000 | #toys #sylvanian | sylv-whipple | Sylvanian Families by Epoch, Whipple keychain kit (choco mint) with a baby bunny. Not edible. Ages 8+.
+&honey Deep Moist Hair Oil 3.0 | 170000 | #beauty #haircare | honey-hairoil | &honey hair oil, Deep Moist Step 3.0, with argan oil and honey. From Japan.
+Chiikawa Gummy Candy | 25000 | #snack #candy | chiikawa-gummy | Bandai Namco Chiikawa Tsuri Gummy, grape and soda flavors. One of 10 tray designs, picked at random.
+Tohato Fruit Sand Butter & Raisin | 40000 | #snack #cookie | tohato-fruitsand | Tohato Harvest cream sandwich cookies with butter and raisin, 8 pcs individually wrapped.
+Melano CC Vitamin C Face Mask 28 pcs | 110000 | #beauty #skincare | melano-cc-mask | Rohto Melano CC vitamin C face mask sheets, 28 pcs. From Japan.
+Sylvanian Boat Set | 550000 | #toys #sylvanian | sylv-boat | Sylvanian Families by Epoch, Seal Captain boat set from Japan. Ages 3+.
+Chiikawa Usagi Acrylic Keychain | 30000 | #accessories #keychain | chiikawa-usagi-key | Chiikawa Usagi acrylic keychain with ball chain, from Japan.
+Metallic Slime 12 pcs | !60000 | #toys #slime | slime-metallic | GunyuGunyu Gel metallic soft slime, set of 12 (55 g each). Sparkling, soft type. Ages 6+, not food.
+Hello Kitty Chocolate | 28000 | #chocolate #sanrio | hk-charapaki | Bandai Namco Sanrio Characters chocolate with a snap-out character design. One of 8 designs, picked at random.
+Sylvanian Raspberry Forest House | 600000 | #toys #sylvanian | sylv-house-1, sylv-house-2 | Sylvanian Families by Epoch, house set with a baby chocolate rabbit and a bed with slide. Ages 3+.
+Sylvanian Whipple Kit Strawberry | 250000 | #toys #sylvanian | sylv-whipple-straw | Sylvanian Families by Epoch, Whipple keychain kit (strawberry) with a baby chocolate rabbit. Not edible. Ages 8+.
+White Cream Body CC Cream 240 g | 145000 | #beauty #skincare | cosparade-whitecream | Cosparade white cream (body CC cream), grapefruit scent, with 3 types of hyaluronic acid. 240 g, from Japan.
+Kinchan Nabeyaki Kitsune Udon | 20000 | #noodle #udon | kinchan-udon | Kinchan pot-style kitsune udon, fresh-type noodles, simmer 3 minutes. Works on gas and IH (200V) stoves.
+Chiikawa Socks (Plain) | 45000 | #accessories #socks | chiikawa-socks-plain | Chiikawa ankle socks, size 21-23 cm. 3 designs (blue, yellow, pink). Price is per pair.
+Chiikawa Socks (Striped) | 45000 | #accessories #socks | chiikawa-socks-striped | Chiikawa striped ankle socks, size 21-23 cm. 4 designs (blue, yellow, pink, purple). Price is per pair.
+Cinnamoroll Mini Mirror & Comb | 125000 | #accessories #mirror | mirror-cinnamoroll | Sanrio Cinnamoroll mini mirror with a built-in comb.
+My Melody Mini Mirror & Comb | 125000 | #accessories #mirror | mirror-mymelody | Sanrio My Melody mini mirror with a built-in comb.
+Kuromi Mini Mirror & Comb | 125000 | #accessories #mirror | mirror-kuromi | Sanrio Kuromi mini mirror with a built-in comb.
+Fino Premium Touch Hair Mask | !65000 | #beauty #haircare | fino-hairmask | Shiseido Fino Premium Touch hair mask. From Japan.
+Monchhichi Mini Figure | !20000 | #toys #monchhichi | monchhichi-mini | Sekiguchi Monchhichi mini figure in a sealed bag. From Japan.
+Quality 1st Super Retinol 100 Mask | !99000 | #beauty #skincare | q1st-retinol-mask | Quality 1st Derma Laser Super Retinol 100 face mask sheets for night use, 7 sheets. From Japan.
+LuLuLun Precious Clear Mask 7 sheets | ¥550 | #beauty #skincare | lululun-clear | LuLuLun Precious face mask sheets, Clear type, 7 sheets. From Japan.
+LuLuLun Precious Balance Mask 7 sheets | ¥550 | #beauty #skincare | lululun-balance | LuLuLun Precious face mask sheets, Balance type, 7 sheets. From Japan.
+Hello Kitty Mini Mirror & Comb | 125000 | #accessories #mirror | mirror-hellokitty | Sanrio Hello Kitty mini mirror with a built-in comb.
+Coou Highlighter 01 Light Gold | !20000 | #beauty #makeup | coou-highlighter | Coou highlighter in 01 Light Gold, 4 g. From Japan.
+UR GLAM Film Mascara 02 Brown | !20000 | #beauty #makeup | urglam-mascara | Daiso UR GLAM film-type mascara in brown, 3.5 g. Removes with warm water.
+Sylvanian Hamburger Wagon Set | !900000 | #toys #sylvanian | sylv-burger | Sylvanian Families by Epoch, freshly made hamburger wagon with a delivery scooter and lots of food pieces. From Japan.
+Squishy Crunchy Ball (Rainbow) | !65000 | #toys #squishy | crispy-ball-rainbow | Crispy Balls (Large): crunchy outside, squishy inside. Comes in a capsule, pastel rainbow colors.
+Dolly Angel Shadow Palette 36 Colors | !88000 | #beauty #makeup | dollyangel-palette | Dolly Angel Pro Collection eyeshadow palette with 36 colors.
+Quality 1st Tea Tree 100 Mask | !99000 | #beauty #skincare | q1st-teatree-mask | Quality 1st Derma Laser Tea Tree 100 face mask sheets, 7 sheets. From Japan.
+Quality 1st Glutathione 100 Mask | !99000 | #beauty #skincare | q1st-glutathione-mask | Quality 1st Derma Laser Super Glutathione 100 face mask sheets, 7 sheets. From Japan.
+Nobel VC-3000 Throat Candy | !36000 | #snack #candy | nobel-vc3000 | Nobel VC-3000 lemon throat candy, sugar-free, 3000 mg vitamin C per bag, with 12 herbs. From Japan.
+Nescafe KitKat Latte 4 pcs | !55000 | #snack #drink | nescafe-kitkat-latte | Nescafe KitKat Latte, the sweet "Otona no amasa" type, 4 pcs. From Japan.
+Quality 1st Super Ceramide 100 Mask | !99000 | #beauty #skincare | q1st-ceramide-mask | Quality 1st Derma Laser Super Ceramide 100 face mask sheets for moisture care, 7 sheets. From Japan.
+Quality 1st Super VC 100 Mask (Limited) | !110000 | #beauty #skincare | q1st-vc100-mask | Quality 1st Derma Laser Super VC 100 limited edition: 4 types of vitamin C plus tea tree, cooling pore care, 7 sheets. From Japan.
+Quality 1st Super PDRN + CICA Mask | !110000 | #beauty #skincare | q1st-pdrn-cica-mask | Quality 1st Derma Laser Super PDRN + CICA limited edition face mask sheets, 7 sheets. From Japan.
+SANA Nameraka Honpo Eye Cream | !130000 | #beauty #skincare | sana-eyecream | SANA Nameraka Honpo soy milk isoflavone eye cream, 4-in-1: covers dark circles and dullness (makeup effect), dryness care, rough-skin prevention, massage care. From Japan.
+Hatomugi Vitamin C Mask 33 sheets | !88000 | #beauty #skincare | hatomugi-mask | Cosparade Hatomugi (job's tears) face mask with a vitamin C derivative, hyaluronic acid, ceramide and niacinamide. 33 sheets. From Japan.
+Teatree Moisture Essence Mask 31 sheets | !88000 | #beauty #skincare | teatree-moisture-mask | Teatree moisture essence mask, all-in-one sheet for about one month of daily use, 31 sheets. Made in Japan.
+Hello Kitty Sakura Face Mask 7 x 5 | !130000 | #beauty #skincare | hk-sakura-mask | Hello Kitty sakura essence face pack, 5 bags of 7 sheets (35 sheets). From Japan.
+Chiikawa Tirol Choco Box | !120000 | #chocolate #chiikawa | chiikawa-tirol | Chiikawa Tirol Choco gift box with the Usagi design. From Japan.
+Quality 1st Super VC100 White Mask | !110000 | #beauty #skincare | q1st-vc100white-mask | Quality 1st Derma Laser Super VC100 White face mask sheets, 7 sheets. From Japan.
+Quality 1st Azelaic Acid 100 Mask (Limited) | !110000 | #beauty #skincare | q1st-azelaic-mask | Quality 1st Derma Laser Super Azelaic Acid 100 face mask sheets, Don Quijote limited edition (BeMe by Derma Laser), 5 sheets. From Japan.
+Lotte Pie no Mi Chocolate Pie | !33000 | #snack #cookie | lotte-pienomi | Lotte Pie no Mi crispy chocolate pie bites, individually wrapped. From Japan.
+Chiikawa Charapaki Chocolate | !25000 | #chocolate #chiikawa | chiikawa-charapaki | Bandai Namco Chiikawa chocolate with a snap-out character design. One of 8 designs, picked at random.
+Chiikawa Yogurt Gummy (Fujiya) | !25000 | #snack #candy | chiikawa-yogurt-gummy | Fujiya Chiikawa gummy, yogurt flavor, with 1 moving sticker. Gummy shape and sticker are random.
+Sylvanian Penguin Family | !460000 | #toys #sylvanian | sylv-penguin | Sylvanian Families by Epoch, penguin family set with an ice cream cart and parasol. Ages 3+.
+Sylvanian Momonga Siblings Sky Walk Set | !360000 | #toys #sylvanian | sylv-momonga | Sylvanian Families by Epoch, flying squirrel (momonga) siblings with balloons and a glider. Ages 3+.
+Golden Baked Treat Cookies Tin (GPR) | !20000 | #snack #cookie | gpr-cookie-tin | GPR Golden Baked Treat Cookies in a round tin with a squirrel and crystal design.
+Monchhichi Figure Keychain | !110000 | #accessories #keychain | monchhichi-keychain | Monchhichi figure mascot keychain. From Japan.
+Sylvanian Rabbit Twins & Stroller Set | !215000 | #toys #sylvanian | sylv-twins-stroller | Sylvanian Families by Epoch, chocolate rabbit twin babies with a stroller. Ages 3+.
+Morinaga Koeda Mont Blanc Tart | !36000 | #chocolate #koeda | koeda-montblanc | Morinaga Koeda chocolate sticks, Mont Blanc tart flavor (limited edition), 4 sticks x 11 bags. From Japan.
+Sylvanian Strawberry Cake Dress Set | !425000 | #toys #sylvanian | sylv-cake-dress | Sylvanian Families by Epoch, Happy Birthday Flare strawberry cake dress with a chocolate rabbit (40th anniversary box). Ages 3+.
+Mini Baby Car Sylvanian | !131000 | #toys #sylvanian | sylv-baby-car | Sylvanian Families by Epoch, baby squirrel in a little blue car, in a clear baby house case. Ages 3+.
+Stanley Quencher ProTour Tumbler 40 oz | !1300000 | #home #tumbler | stanley-quencher | Stanley Quencher ProTour Flip Straw tumbler, 40 oz (1.18 L), light gray.
+Sylvanian Fairy Forest Baby Set | !365000 | #toys #sylvanian | sylv-fairy-babies | Sylvanian Families by Epoch, fairy forest mysterious baby set (purple) with 3 babies and crystal accessories. Ages 3+.
+Hello Kitty Bangs Clip (Red) | !65000 | #accessories #hairclip | bangsclip-hk-red | Sanrio Hello Kitty mini bangs clips, set of 2, can be worn on the left or right. Handy for makeup, washing your face and desk work.
+My Melody Bangs Clip | !65000 | #accessories #hairclip | bangsclip-mymelody | Sanrio My Melody mini bangs clips, set of 2, can be worn on the left or right. Handy for makeup, washing your face and desk work.
+Hello Kitty Bangs Clip (Pink) | !65000 | #accessories #hairclip | bangsclip-hk-pink | Sanrio Hello Kitty mini bangs clips in pink, set of 2, can be worn on the left or right. Handy for makeup, washing your face and desk work.
+Cinnamoroll Bangs Clip | !65000 | #accessories #hairclip | bangsclip-cinnamoroll | Sanrio Cinnamoroll mini bangs clips, set of 2, can be worn on the left or right. Handy for makeup, washing your face and desk work.
+Strawberry Cream Squishy | !130000 | #toys #squishy | strawberry-cream-squishy | Soft strawberry and cream squishy toy in a zip bag. Not food. Ages 12+.
+Ultra Monster Soft Vinyl Figure | !15000 | #toys #monster | monster-1, monster-2 | Bandai Ultra Monster series soft vinyl figure. Slide 2 shows the basket: more designs to choose from, tell me which one you want.
+&honey Melty Moist Rich Oil 3.0 | !186000 | #beauty #haircare | honey-rich | &honey Melty Moist Rich Oil, Step 3.0, hair oil with argan oil and honey. From Japan.
+&honey Melty Moist Repair Oil 3.0 | !186000 | #beauty #haircare | honey-repair | &honey Melty Moist Repair Oil, Step 3.0, hair oil with argan oil and honey. From Japan.
+&honey Melty Lock Hair Oil 3.0 | !186000 | #beauty #haircare | honey-lock | &honey Melty Lock Hair Oil, Step 3.0, long-lasting moisture lock hair oil with argan oil and honey. From Japan.
+Stanley Quencher Tumbler (Green) | !830000 | #home #tumbler | stanley-green | Stanley Quencher tumbler with handle, straw and flip lid, Green color.
+Stanley Quencher Tumbler (Peach) | !830000 | #home #tumbler | stanley-peach | Stanley Quencher tumbler with handle, straw and flip lid, Peach color.
+Stanley Quencher Tumbler (Orange) | !830000 | #home #tumbler | stanley-orange | Stanley Quencher tumbler with handle, straw and flip lid, Orange color.
+Stanley Quencher Tumbler (Caramel) | !830000 | #home #tumbler | stanley-caramel | Stanley Quencher tumbler with handle, straw and flip lid, Caramel color.
+Fluffy Fruit Tart Squishy | !130000 | #toys #squishy | squishy-tart | Soft and slow-rising fruit tart squishy toy in a zip bag. Not food.
+Orange Cream Squishy | !130000 | #toys #squishy | squishy-orange | Soft orange and cream squishy toy in a zip bag. Not food.
+Chiikawa Garlic Butter Bagel Chips | !49000 | #snack #chiikawa | chiikawa-bagel | Chiikawa x Delight Project garlic butter bagel chips, 60 g. Each pack comes with a random sticker. Imported snack.
+Sylvanian Families Monster Trio (C-78) | !355000 | #toys #sylvanian | syl-monster-trio | Sylvanian Families Nigiyaka Monster Trio: three babies in fluffy monster costumes (pink fluffy, purple one-eyed, blue octopus). Ages 3+.
+Sylvanian Families Baby Train Set (S-65) | !310000 | #toys #sylvanian | syl-baby-train | Sylvanian Families baby train set with station, track and crossing, plus a bear baby. Ages 3+.
+Sylvanian Families Baby Friends Set - Water Play (S-75) | !350000 | #toys #sylvanian | syl-water-play | Sylvanian Families Nakayoshi baby set, water play: three babies, dolphin float, goggles and water guns. Ages 3+.
+Sylvanian Families Chocolate Rabbit Baby & Bed Set (DF-13) | !160000 | #toys #sylvanian | syl-bed | Sylvanian Families chocolate rabbit baby with baby bed furniture set. Ages 3+.
+Sylvanian Families Baby Toy Set - White Rabbit & Panda (DF-20) | !415000 | #toys #sylvanian | syl-toys | Sylvanian Families Omocha Ippai set with a white rabbit baby and panda baby, rocking horse, toy box, blocks, play kitchen and more. Ages 3+.
+Sylvanian Families Flower Care Set - Floral Rabbit Siblings (DF-25) | !395000 | #toys #sylvanian | syl-flower | Sylvanian Families Ohana Osewa set with floral rabbit siblings in gingham outfits, watering can, tulips and garden tools. Ages 3+.
+Carote CatchHandle Tumbler (Yellow) | !340000 | #home #tumbler | carote-yellow | Carote insulated tumbler with catch handle and flip straw lid, yellow. Keeps drinks cold. Not Stanley.
+GunyuGunyu Gel Slime Clear 12 pcs | !60000 | #toys #slime | gunyu-clear | GunyuGunyu Gel clear slime, set of 12 (55 g each). Transparent, normal type, 12 colors. Ages 6+, not food.
+GunyuGunyu Gel Slime Matte Hard 12 pcs | !60000 | #toys #slime | gunyu-matte | GunyuGunyu Gel matte slime, set of 12 (55 g each). Smoky pastel colors, firm type. Ages 6+, not food.
+Play House Hamburger Set | !70000 | #toys #pretendplay | toy-burger-set | Pretend-play fast food set on a tray: burger, fries, pop chicken, heart waffles, drinks and cutlery. Ages 3+.
+Play House Dessert Set | !70000 | #toys #pretendplay | toy-dessert-set | Pretend-play dessert set on a tray: roll cake, cake slice, 4 cupcakes and 2 teacups with saucers and spoons. Ages 3+.
+Doll House Kitchen | !70000 | #toys #miniature | toy-dollhouse-kitchen | Mini house kitchen set: counter with stove and sink, round table, 2 chairs, pizzas, pots and glasses. Small but realistic. Ages 3+.
+Miniature Set Bedroom | !70000 | #toys #miniature | toy-mini-bedroom | Miniature bedroom set: bed, dressing table with mirror, stool, nightstand, lamp and bag. Ages 6+.
+Miniature Set Kitchen | !70000 | #toys #miniature | toy-mini-kitchen | Miniature kitchen set: cupboard, sink, stove with oven, pots, pan, kettle and cutting board. Ages 6+.
+Miniature Flower Store | !70000 | #toys #miniature | toy-mini-flowerstore | Miniature flower shop set: counter with register and scale, flower stand with vases, bouquets, watering can and sign. Ages 6+.
+Cooking Set Pink | !70000 | #toys #pretendplay | toy-cooking-pink | Pink pretend-play kitchen with stove, oven, pots, utensils and play food. Ages 3+.
+`;
+
+// Foto yang sudah ditanam di halaman (nama -> gambar). Boleh juga pakai nama file biasa.
+const PHOTOS = {...(window.EXTRA_PHOTOS||{}), "kk-mint": "a/f-kk-mint.webp", "kk-strawberry": "a/f-kk-strawberry.webp", "kk-banana": "a/f-kk-banana.webp", "kk-matcha": "a/f-kk-matcha.webp", "kk-strawberry-choc": "a/f-kk-strawberry-choc.webp", "noodle-malatang": "a/f-noodle-malatang.webp", "sylv-moon": "a/f-sylv-moon.webp", "sylv-pup": "a/f-sylv-pup.webp", "sylv-sea": "a/f-sylv-sea.webp", "kk-spiderman": "a/f-kk-spiderman.webp", "clip-cinnamoroll": "a/f-clip-cinnamoroll.webp", "clip-hellokitty": "a/f-clip-hellokitty.webp", "kk-sakura-sake": "a/f-kk-sakura-sake.webp", "lasquish-choc": "a/f-lasquish-choc.webp", "sylv-whipple": "a/f-sylv-whipple.webp", "chiikawa-gummy": "a/f-chiikawa-gummy.webp", "tohato-fruitsand": "a/f-tohato-fruitsand.webp", "honey-hairoil": "a/f-honey-hairoil.webp", "melano-cc-mask": "a/f-melano-cc-mask.webp", "sylv-boat": "a/f-sylv-boat.webp", "chiikawa-usagi-key": "a/f-chiikawa-usagi-key.webp", "slime-metallic": "a/f-slime-metallic.webp", "hk-charapaki": "a/f-hk-charapaki.webp", "sylv-house-1": "a/f-sylv-house-1.webp", "sylv-house-2": "a/f-sylv-house-2.webp", "sylv-whipple-straw": "a/f-sylv-whipple-straw.webp", "cosparade-whitecream": "b/f-cosparade-whitecream.webp", "kinchan-udon": "b/f-kinchan-udon.webp", "chiikawa-socks-plain": "b/f-chiikawa-socks-plain.webp", "chiikawa-socks-striped": "b/f-chiikawa-socks-striped.webp", "mirror-cinnamoroll": "b/f-mirror-cinnamoroll.webp", "mirror-mymelody": "b/f-mirror-mymelody.webp", "mirror-kuromi": "b/f-mirror-kuromi.webp", "fino-hairmask": "b/f-fino-hairmask.webp", "monchhichi-mini": "b/f-monchhichi-mini.webp", "q1st-retinol-mask": "b/f-q1st-retinol-mask.webp", "lululun-clear": "b/f-lululun-clear.webp", "lululun-balance": "b/f-lululun-balance.webp", "mirror-hellokitty": "b/f-mirror-hellokitty.webp", "coou-highlighter": "b/f-coou-highlighter.webp", "urglam-mascara": "b/f-urglam-mascara.webp", "sylv-burger": "b/f-sylv-burger.webp", "crispy-ball-rainbow": "b/f-crispy-ball-rainbow.webp", "dollyangel-palette": "b/f-dollyangel-palette.webp", "q1st-teatree-mask": "b/f-q1st-teatree-mask.webp", "q1st-glutathione-mask": "b/f-q1st-glutathione-mask.webp", "nobel-vc3000": "b/f-nobel-vc3000.webp", "nescafe-kitkat-latte": "b/f-nescafe-kitkat-latte.webp", "q1st-ceramide-mask": "b/f-q1st-ceramide-mask.webp", "q1st-vc100-mask": "b/f-q1st-vc100-mask.webp", "q1st-pdrn-cica-mask": "b/f-q1st-pdrn-cica-mask.webp", "sana-eyecream": "b/f-sana-eyecream.webp", "hatomugi-mask": "b/f-hatomugi-mask.webp", "teatree-moisture-mask": "b/f-teatree-moisture-mask.webp", "hk-sakura-mask": "b/f-hk-sakura-mask.webp", "chiikawa-tirol": "b/f-chiikawa-tirol.webp", "q1st-vc100white-mask": "b/f-q1st-vc100white-mask.webp", "q1st-azelaic-mask": "b/f-q1st-azelaic-mask.webp", "lotte-pienomi": "b/f-lotte-pienomi.webp", "chiikawa-charapaki": "b/f-chiikawa-charapaki.webp", "chiikawa-yogurt-gummy": "b/f-chiikawa-yogurt-gummy.webp", "sylv-penguin": "c/f-sylv-penguin.webp", "sylv-momonga": "c/f-sylv-momonga.webp", "gpr-cookie-tin": "c/f-gpr-cookie-tin.webp", "monchhichi-keychain": "c/f-monchhichi-keychain.webp", "sylv-twins-stroller": "c/f-sylv-twins-stroller.webp", "koeda-montblanc": "c/f-koeda-montblanc.webp", "sylv-cake-dress": "c/f-sylv-cake-dress.webp", "sylv-baby-car": "c/f-sylv-baby-car.webp", "stanley-quencher": "c/f-stanley-quencher.webp", "sylv-fairy-babies": "c/f-sylv-fairy-babies.webp", "bangsclip-hk-red": "c/f-bangsclip-hk-red.webp", "bangsclip-mymelody": "c/f-bangsclip-mymelody.webp", "bangsclip-hk-pink": "c/f-bangsclip-hk-pink.webp", "bangsclip-cinnamoroll": "c/f-bangsclip-cinnamoroll.webp", "strawberry-cream-squishy": "c/f-strawberry-cream-squishy.webp", "monster-1": "c/f-monster-1.webp", "monster-2": "c/f-monster-2.webp", "honey-rich": "c/f-honey-rich.webp", "honey-repair": "c/f-honey-repair.webp", "honey-lock": "c/f-honey-lock.webp", "stanley-green": "c/f-stanley-green.webp", "stanley-peach": "c/f-stanley-peach.webp", "stanley-orange": "c/f-stanley-orange.webp", "stanley-caramel": "c/f-stanley-caramel.webp", "squishy-tart": "c/f-squishy-tart.webp", "squishy-orange": "c/f-squishy-orange.webp", "chiikawa-bagel": "c/f-chiikawa-bagel.webp", "syl-monster-trio": "c/f-syl-monster-trio.webp", "syl-baby-train": "c/f-syl-baby-train.webp", "syl-water-play": "c/f-syl-water-play.webp", "syl-bed": "c/f-syl-bed.webp", "syl-toys": "c/f-syl-toys.webp", "syl-flower": "c/f-syl-flower.webp", "carote-yellow": "c/f-carote-yellow.webp"};
+/* ============================================= */
+
+const rp = n => "Rp " + Number(n).toLocaleString("id-ID");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label = t => t.replace(/[-_]/g, " ").replace(/^./, c => c.toUpperCase());
+const BG = ["#fdecea","#e8f4fd","#fff6e0","#eaf7ec","#f3eafd"];
+
+// Price in the list: 40000 = old price (recalculated by RATE / OLD_RATE), !65000 = final price, ¥550 = yen price x RATE
+function calc(raw) {
+  raw = String(raw).trim();
+  const n = parseInt(raw.replace(/\D/g, "")) || 0;
+  if (raw.startsWith("!")) return n;
+  if (raw.startsWith("¥")) return Math.round(n * RATE / 1000) * 1000;
+  return Math.round(n * RATE / OLD_RATE / 1000) * 1000;
+}
+const P = DATA.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//")).map((l, i) => {
+  const [name, price, tags, photos, desc] = l.split("|").map(s => (s || "").trim());
+  const tg = ((tags || "").toLowerCase().match(/#[^\s#]+/g) || []).map(t => t.slice(1));
+  const rest = tg.filter(t => t !== "rekomendasi");
+  return { i, name, price: calc(price), rec: tg.includes("rekomendasi"),
+    cat: rest[0] || "lainnya", subs: rest.slice(1), photos: (photos || "").split(",").map(s => s.trim()).filter(Boolean), desc };
+});
+const cats = [...new Set(P.map(p => p.cat))];
+function spread(list) {
+  const left = [...list], out = [];
+  while (left.length) {
+    const recent = out.slice(-2).map(p => p.cat);
+    const ok = left.filter(p => !recent.includes(p.cat));
+    const pool = ok.length ? ok : left;
+    const count = {}; left.forEach(p => { count[p.cat] = (count[p.cat] || 0) + 1; });
+    let r = Math.random() * pool.reduce((a, p) => a + count[p.cat], 0), pick = pool[pool.length - 1];
+    for (const p of pool) { r -= count[p.cat]; if (r <= 0) { pick = p; break; } }
+    out.push(pick); left.splice(left.indexOf(pick), 1);
+  }
+  return out;
+}
+const ORDER = spread(P); // new random order every time the page opens
+let cat = "", sub = "", term = "";
+
+const slide = ph => ph.startsWith("emoji:") ? ph.slice(6) : `<img src="${esc(PHOTOS[ph] || ph)}" alt="" width="800" height="800" decoding="sync">`;
+const THUMBS = {"gunyu-clear": "a/t-gunyu-clear.webp", "gunyu-matte": "a/t-gunyu-matte.webp", "toy-burger-set": "a/t-toy-burger-set.webp", "toy-dessert-set": "a/t-toy-dessert-set.webp", "toy-dollhouse-kitchen": "a/t-toy-dollhouse-kitchen.webp", "toy-mini-bedroom": "a/t-toy-mini-bedroom.webp", "toy-mini-kitchen": "a/t-toy-mini-kitchen.webp", "toy-mini-flowerstore": "a/t-toy-mini-flowerstore.webp", "toy-cooking-pink": "a/t-toy-cooking-pink.webp", "kk-mint": "a/t-kk-mint.webp", "kk-strawberry": "a/t-kk-strawberry.webp", "kk-banana": "a/t-kk-banana.webp", "kk-matcha": "a/t-kk-matcha.webp", "kk-strawberry-choc": "a/t-kk-strawberry-choc.webp", "noodle-malatang": "a/t-noodle-malatang.webp", "sylv-moon": "a/t-sylv-moon.webp", "sylv-pup": "a/t-sylv-pup.webp", "sylv-sea": "a/t-sylv-sea.webp", "kk-spiderman": "a/t-kk-spiderman.webp", "clip-cinnamoroll": "a/t-clip-cinnamoroll.webp", "clip-hellokitty": "a/t-clip-hellokitty.webp", "kk-sakura-sake": "a/t-kk-sakura-sake.webp", "lasquish-choc": "a/t-lasquish-choc.webp", "sylv-whipple": "a/t-sylv-whipple.webp", "chiikawa-gummy": "a/t-chiikawa-gummy.webp", "tohato-fruitsand": "a/t-tohato-fruitsand.webp", "honey-hairoil": "a/t-honey-hairoil.webp", "melano-cc-mask": "a/t-melano-cc-mask.webp", "sylv-boat": "a/t-sylv-boat.webp", "chiikawa-usagi-key": "a/t-chiikawa-usagi-key.webp", "slime-metallic": "a/t-slime-metallic.webp", "hk-charapaki": "a/t-hk-charapaki.webp", "sylv-house-1": "a/t-sylv-house-1.webp", "sylv-house-2": "a/t-sylv-house-2.webp", "sylv-whipple-straw": "a/t-sylv-whipple-straw.webp", "cosparade-whitecream": "b/t-cosparade-whitecream.webp", "kinchan-udon": "b/t-kinchan-udon.webp", "chiikawa-socks-plain": "b/t-chiikawa-socks-plain.webp", "chiikawa-socks-striped": "b/t-chiikawa-socks-striped.webp", "mirror-cinnamoroll": "b/t-mirror-cinnamoroll.webp", "mirror-mymelody": "b/t-mirror-mymelody.webp", "mirror-kuromi": "b/t-mirror-kuromi.webp", "fino-hairmask": "b/t-fino-hairmask.webp", "monchhichi-mini": "b/t-monchhichi-mini.webp", "q1st-retinol-mask": "b/t-q1st-retinol-mask.webp", "lululun-clear": "b/t-lululun-clear.webp", "lululun-balance": "b/t-lululun-balance.webp", "mirror-hellokitty": "b/t-mirror-hellokitty.webp", "coou-highlighter": "b/t-coou-highlighter.webp", "urglam-mascara": "b/t-urglam-mascara.webp", "sylv-burger": "b/t-sylv-burger.webp", "crispy-ball-rainbow": "b/t-crispy-ball-rainbow.webp", "dollyangel-palette": "b/t-dollyangel-palette.webp", "q1st-teatree-mask": "b/t-q1st-teatree-mask.webp", "q1st-glutathione-mask": "b/t-q1st-glutathione-mask.webp", "nobel-vc3000": "b/t-nobel-vc3000.webp", "nescafe-kitkat-latte": "b/t-nescafe-kitkat-latte.webp", "q1st-ceramide-mask": "b/t-q1st-ceramide-mask.webp", "q1st-vc100-mask": "b/t-q1st-vc100-mask.webp", "q1st-pdrn-cica-mask": "b/t-q1st-pdrn-cica-mask.webp", "sana-eyecream": "b/t-sana-eyecream.webp", "hatomugi-mask": "b/t-hatomugi-mask.webp", "teatree-moisture-mask": "b/t-teatree-moisture-mask.webp", "hk-sakura-mask": "b/t-hk-sakura-mask.webp", "chiikawa-tirol": "b/t-chiikawa-tirol.webp", "q1st-vc100white-mask": "b/t-q1st-vc100white-mask.webp", "q1st-azelaic-mask": "b/t-q1st-azelaic-mask.webp", "lotte-pienomi": "b/t-lotte-pienomi.webp", "chiikawa-charapaki": "b/t-chiikawa-charapaki.webp", "chiikawa-yogurt-gummy": "b/t-chiikawa-yogurt-gummy.webp", "sylv-penguin": "c/t-sylv-penguin.webp", "sylv-momonga": "c/t-sylv-momonga.webp", "gpr-cookie-tin": "c/t-gpr-cookie-tin.webp", "monchhichi-keychain": "c/t-monchhichi-keychain.webp", "sylv-twins-stroller": "c/t-sylv-twins-stroller.webp", "koeda-montblanc": "c/t-koeda-montblanc.webp", "sylv-cake-dress": "c/t-sylv-cake-dress.webp", "sylv-baby-car": "c/t-sylv-baby-car.webp", "stanley-quencher": "c/t-stanley-quencher.webp", "sylv-fairy-babies": "c/t-sylv-fairy-babies.webp", "bangsclip-hk-red": "c/t-bangsclip-hk-red.webp", "bangsclip-mymelody": "c/t-bangsclip-mymelody.webp", "bangsclip-hk-pink": "c/t-bangsclip-hk-pink.webp", "bangsclip-cinnamoroll": "c/t-bangsclip-cinnamoroll.webp", "strawberry-cream-squishy": "c/t-strawberry-cream-squishy.webp", "monster-1": "c/t-monster-1.webp", "monster-2": "c/t-monster-2.webp", "honey-rich": "c/t-honey-rich.webp", "honey-repair": "c/t-honey-repair.webp", "honey-lock": "c/t-honey-lock.webp", "stanley-green": "c/t-stanley-green.webp", "stanley-peach": "c/t-stanley-peach.webp", "stanley-orange": "c/t-stanley-orange.webp", "stanley-caramel": "c/t-stanley-caramel.webp", "squishy-tart": "c/t-squishy-tart.webp", "squishy-orange": "c/t-squishy-orange.webp", "chiikawa-bagel": "c/t-chiikawa-bagel.webp", "syl-monster-trio": "c/t-syl-monster-trio.webp", "syl-baby-train": "c/t-syl-baby-train.webp", "syl-water-play": "c/t-syl-water-play.webp", "syl-bed": "c/t-syl-bed.webp", "syl-toys": "c/t-syl-toys.webp", "syl-flower": "c/t-syl-flower.webp", "carote-yellow": "c/t-carote-yellow.webp"};
+const thumb = p => { const f = p.photos[0]; return `<div class="pic">${!f ? "🛍️" : f.startsWith("emoji:") ? slide(f) : `<img src="${esc(THUMBS[f] || PHOTOS[f] || f)}" alt="" width="360" height="360" decoding="sync">`}</div>`; };
+const card = p => `<button class="card" data-i="${p.i}">${thumb(p)}<div class="name">${esc(p.name)}</div><div class="price">${rp(p.price)}</div></button>`;
+const chip = (k, v, text, on) => `<button class="chip${on ? " on" : ""}" data-k="${k}" data-v="${esc(v)}">${esc(text)}</button>`;
+
+function render() {
+  document.getElementById("top").innerHTML = chip("cat", "", "Semua", !cat) + cats.map(c => chip("cat", c, label(c), cat === c)).join("");
+  let h = "";
+  if (term) {
+    const t = term.toLowerCase();
+    const hits = P.filter(p => (p.name + " " + p.cat + " " + p.subs.join(" ")).toLowerCase().includes(t));
+    h = hits.length ? `<section><h2>Hasil pencarian</h2><div class="grid">${hits.map(card).join("")}</div></section>` : `<div class="empty">Tidak ada produk untuk "${esc(term)}".</div>`;
+  } else {
+    if (cat) {
+      const inCat = P.filter(p => p.cat === cat);
+      const subs = [...new Set(inCat.flatMap(p => p.subs))];
+      const shown = inCat.filter(p => !sub || p.subs.includes(sub));
+      h += `<button class="back" data-k="cat" data-v="">&larr; Semua produk</button>`;
+      h += `<section><h2>${ICONS[cat] || "🛍️"} ${esc(label(cat))}</h2>`;
+      if (subs.length) h += `<div class="subs">${chip("sub", "", "Semua " + label(cat), !sub)}${subs.map(x => chip("sub", x, label(x), sub === x)).join("")}</div>`;
+      h += `<div class="grid">${shown.map(card).join("")}</div></section>`;
+      const groups = {};
+      P.filter(p => !shown.includes(p)).forEach(p => (groups[p.cat] = groups[p.cat] || []).push(p));
+      const lists = Object.values(groups), mixed = [];
+      for (let i = 0; lists.some(l => i < l.length); i++) lists.forEach(l => { if (l[i]) mixed.push(l[i]); });
+      if (mixed.length) h += `<section><h2>Produk lainnya</h2><div class="grid">${mixed.map(card).join("")}</div></section>`;
+    } else {
+      const recs = P.filter(p => p.rec);
+      if (recs.length) h += `<section><h2>Rekomendasi</h2><div class="row">${recs.map(card).join("")}</div></section>`;
+      h += `<section><h2>Semua produk</h2><div class="grid">${ORDER.map(card).join("")}</div></section>`;
+    }
+    h += `<section><h2>Cari berdasarkan kategori</h2><div class="tiles">${cats.map(c => `<button class="tile" data-k="cat" data-v="${esc(c)}"><span>${ICONS[c] || "🛍️"}</span><b>${esc(label(c))}</b></button>`).join("")}</div></section>`;
+  }
+  document.getElementById("main").innerHTML = h;
+}
+
+function go(c, sb, push) {
+  cat = c; sub = sb; term = ""; document.getElementById("q").value = "";
+  render(); window.scrollTo({ top: 0 });
+  if (push) { try { history.pushState({ c, sb }, ""); } catch (e) {} }
+}
+window.addEventListener("popstate", e => { const st = e.state || {}; go(st.c || "", st.sb || "", false); });
+document.addEventListener("click", e => {
+  const k = e.target.closest("[data-k]");
+  if (k) {
+    if (k.dataset.k === "cat") go(k.dataset.v, "", true); else go(cat, k.dataset.v, true);
+    return;
+  }
+  const c = e.target.closest(".card");
+  if (c) openSheet(P[c.dataset.i]);
+});
+document.getElementById("q").addEventListener("input", e => { term = e.target.value.trim(); render(); });
+
+const sheet = document.getElementById("sheet"), panel = document.getElementById("panel");
+function openSheet(p) {
+  const n = p.photos.length || 1;
+  const slides = p.photos.length ? p.photos.map((ph, j) => `<div class="slide" style="background:${ph.startsWith('emoji:') ? BG[j % BG.length] : '#fff'}">${slide(ph)}</div>`).join("") : `<div class="slide" style="background:${BG[0]}">🛍️</div>`;
+  const msg = encodeURIComponent("Halo, saya mau tanya jastip: " + p.name + " (" + rp(p.price) + ")");
+  panel.innerHTML = `<div class="pl"><div class="carwrap"><div class="car" id="car">${slides}</div>${n > 1 ? `<div class="count" id="cnt">1/${n}</div><button class="arr l" id="pv" aria-label="Foto sebelumnya">&lsaquo;</button><button class="arr r" id="nx" aria-label="Foto berikutnya">&rsaquo;</button>` : ""}</div>` +
+    (n > 1 ? `<div class="dots" id="dots">${"<i></i>".repeat(n)}</div>` : "") + `</div><div class="pr">` +
+    `<h3>${esc(p.name)}</h3><div class="price">${rp(p.price)}</div><div class="tags">${[p.cat, ...p.subs].map(t => "#" + esc(t)).join(" ")}</div><p>${esc(p.desc || "")}</p>` +
+    (WHATSAPP ? `<a class="btn wa" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">Tanya / Pesan via WhatsApp</a>` : "") +
+    `<button class="btn close" id="x">Tutup</button></div>`;
+  const car = document.getElementById("car"), dots = document.querySelectorAll("#dots i"), cnt = document.getElementById("cnt");
+  const mark = () => { const j = car.clientWidth ? Math.round(car.scrollLeft / car.clientWidth) : 0; dots.forEach((d, x) => d.classList.toggle("on", x === j)); if (cnt) cnt.textContent = (j + 1) + "/" + n; };
+  car.addEventListener("scroll", mark); mark();
+  const pv = document.getElementById("pv"), nx = document.getElementById("nx");
+  if (pv) { pv.onclick = () => car.scrollBy({ left: -car.clientWidth, behavior: "smooth" }); nx.onclick = () => car.scrollBy({ left: car.clientWidth, behavior: "smooth" }); }
+  sheet.classList.add("on"); document.getElementById("x").focus();
+}
+sheet.addEventListener("click", e => { if (e.target === sheet || e.target.id === "x") sheet.classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") sheet.classList.remove("on"); });
+
+document.getElementById("shop").textContent = SHOP_NAME;
+document.getElementById("shop").addEventListener("click", () => go("", "", true));
+document.title = SHOP_NAME;
+render();
+</script>
+</body>
+</html>
+
+</body></html>
